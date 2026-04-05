@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg-dark: #060A0D;
+  --bg-darker: #040709;
+  --glass-bg: rgba(8, 20, 24, 0.55);
+  --glass-border: rgba(14, 207, 180, 0.12);
+  --glass-hover: rgba(14, 207, 180, 0.06);
+  --neon-teal: #0ECFB4;
+  --neon-cyan: #02C5FF;
+  --neon-purple: #0ECFB4;   /* alias kept for legacy refs */
+  --neon-blue: #0ECFB4;     /* alias kept for legacy refs */
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.48);
+  --accent: #0ECFB4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Animated Teal Glow Beam (page-wide) ── */
+body::before {
+  content: '';
+  position: fixed;
+  top: -20%;
+  right: -10%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(ellipse at center,
+    rgba(2, 197, 255, 0.18) 0%,
+    rgba(14, 207, 180, 0.12) 30%,
+    transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: beamPulse 8s ease-in-out infinite alternate;
+  filter: blur(60px);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -15%;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(ellipse at center,
+    rgba(14, 207, 180, 0.10) 0%,
+    transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: beamPulse 10s ease-in-out infinite alternate-reverse;
+  filter: blur(80px);
+}
+
+@keyframes beamPulse {
+  0%   { transform: scale(1) translate(0, 0); opacity: 0.8; }
+  50%  { transform: scale(1.15) translate(-40px, 30px); opacity: 1; }
+  100% { transform: scale(0.95) translate(30px, -20px); opacity: 0.7; }
+}
+
+/* ── Glassmorphism Utilities ── */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.glass-panel:hover {
+  background: rgba(14, 207, 180, 0.05);
+  border-color: rgba(14, 207, 180, 0.22);
+}
+
+.glass-pill {
+  background: rgba(14, 207, 180, 0.05);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+}
+
+/* ── Typography & Gradients ── */
+.text-gradient {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.neon-border {
+  border: 1px solid rgba(14, 207, 180, 0.4);
+  box-shadow: 0 0 12px rgba(14, 207, 180, 0.2);
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  background: linear-gradient(110deg, #02C5FF, #0ECFB4);
+  color: #002d33;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 24px rgba(14, 207, 180, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px rgba(14, 207, 180, 0.5);
+}
+
+/* ── Animations ── */
+@keyframes pulseGlow {
+  0%   { box-shadow: 0 0 0 0 rgba(14, 207, 180, 0.4); }
+  70%  { box-shadow: 0 0 0 14px rgba(14, 207, 180, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(14, 207, 180, 0); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Layout Defaults ── */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.main-content {
+  flex: 1;
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-darker); }
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 207, 180, 0.25);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-teal);
+}

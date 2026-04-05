@@ -1,0 +1,511 @@
+/* ==========================================================
+   InterviewSession.css – MCQ Mode with Floating PIP
+   ========================================================== */
+
+.mcq-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow-y: auto;
+  z-index: 1;
+}
+
+/* ── Floating PIP Camera ── */
+.pip-camera {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  width: 280px;
+  background: rgba(4, 10, 14, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(14, 207, 180, 0.2);
+  border-radius: 16px;
+  padding: 12px;
+  z-index: 100;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: slide-in 0.5s ease-out;
+}
+
+/* ── Diagnostic Alerts ── */
+.hud-diagnostic-alert {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 72, 72, 0.15);
+  border: 1px solid #ff4848;
+  color: #ff4848;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 1000;
+  box-shadow: 0 0 20px rgba(255, 72, 72, 0.2);
+  animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ── Biometric Overlay ── */
+.biometric-overlay {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.biometric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bio-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bio-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.bio-value {
+  font-size: 10px;
+  font-weight: 900;
+  text-align: right;
+  font-family: 'Courier New', monospace;
+  color: #fff;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.pip-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.status-dot.live {
+  background: #ff4848;
+  box-shadow: 0 0 10px #ff4848;
+  animation: pulseOpacity 1.5s infinite;
+}
+
+.pip-view {
+  width: 100%;
+  height: 160px;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(14, 207, 180, 0.1);
+}
+
+.pip-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* Mirror effect */
+}
+
+.pip-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pip-toggle {
+  background: rgba(14, 207, 180, 0.08);
+  border: 1px solid rgba(14, 207, 180, 0.25);
+  color: #0ECFB4;
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pip-toggle:hover {
+  background: #0ECFB4;
+  color: #002a2f;
+}
+
+/* ── MCQ Session Layout ── */
+.mcq-session-layout {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  z-index: 10;
+  animation: scale-up 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes scale-up {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.mcq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.mcq-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mcq-category-pill {
+  padding: 6px 14px;
+  background: rgba(14, 207, 180, 0.1);
+  border: 1px solid rgba(14, 207, 180, 0.3);
+  color: #0ECFB4;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mcq-timer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  color: #02C5FF;
+}
+
+.mcq-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.progress-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.progress-track {
+  width: 250px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #02C5FF, #0ECFB4);
+  box-shadow: 0 0 10px rgba(14, 207, 180, 0.5);
+  transition: width 0.4s ease-out;
+}
+
+/* ── Main MCQ Card ── */
+.mcq-main-card {
+  padding: 48px;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+.mcq-question-text {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+.mcq-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.mcq-option-btn {
+  background: rgba(14, 207, 180, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 24px;
+  border-radius: 18px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+}
+
+.mcq-option-btn:hover {
+  background: rgba(14, 207, 180, 0.08);
+  border-color: rgba(14, 207, 180, 0.35);
+  transform: translateY(-2px);
+}
+
+.mcq-option-btn.selected {
+  background: rgba(14, 207, 180, 0.15);
+  border-color: #0ECFB4;
+  box-shadow: 0 0 30px rgba(14, 207, 180, 0.1);
+}
+
+.option-letter {
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.mcq-option-btn.selected .option-letter {
+  background: #0ECFB4;
+  color: #002a2f;
+  border-color: transparent;
+}
+
+.option-text {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.option-check {
+  margin-left: auto;
+  color: #0ECFB4;
+}
+
+/* ── MCQ Footer ── */
+.mcq-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mcq-candidate-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.mcq-next-btn {
+  width: auto !important;
+  padding: 18px 40px !important;
+  font-size: 16px !important;
+  border-radius: 50px !important;
+}
+
+/* ── Finish Overlay ── */
+.finish-overlay {
+  position: fixed;
+  inset: 0;
+  background: #060A0D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.finish-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 60px;
+  text-align: center;
+  animation: pop-in 0.4s ease-out;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.finish-icon {
+  margin-bottom: 24px;
+}
+
+.finish-card h2 {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.finish-card p {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 15px;
+  margin-bottom: 40px;
+}
+
+.loading-bar-full {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loading-progress {
+  height: 100%;
+  width: 60%;
+  background: #0ECFB4;
+  animation: loadingSlide 2s linear forwards;
+}
+
+@keyframes loadingSlide {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 800px) {
+  .mcq-options-grid { grid-template-columns: 1fr; }
+  .mcq-question-text { font-size: 24px; }
+  .mcq-main-card { padding: 32px; }
+  .pip-camera { display: none; } /* Hide camera on small screens */
+}
+
+/* ── Open Response Mode Styles ── */
+.open-response-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px;
+  background: rgba(14, 10, 14, 0.4);
+  border-radius: 24px;
+  border: 1px dashed rgba(14, 207, 180, 0.2);
+  text-align: center;
+}
+
+.open-response-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.prompt-icon-ring {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(14, 207, 180, 0.1);
+  border: 2px solid #0ECFB4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0ECFB4;
+  box-shadow: 0 0 30px rgba(14, 207, 180, 0.2);
+  animation: pulse-ring 2s infinite;
+}
+
+.open-response-prompt h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 10px;
+}
+
+.open-response-prompt p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.voice-waves {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 60px;
+}
+
+.wave-bar {
+  width: 4px;
+  background: linear-gradient(to top, #0ECFB4, #02C5FF);
+  border-radius: 2px;
+  animation: wave-bounce 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(14, 207, 180, 0.4); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(14, 207, 180, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(14, 207, 180, 0); }
+}
+
+@keyframes wave-bounce {
+  from { height: 20%; opacity: 0.5; }
+  to { height: 100%; opacity: 1; }
+}
